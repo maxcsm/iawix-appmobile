@@ -1,0 +1,58 @@
+
+.modern-card {
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  margin: 16px;
+  transition: transform 0.2s ease-in-out;
+}
+.modern-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-avatar {
+  background: linear-gradient(135deg, #838282 0%, #0163aa 100%);
+  padding: 12px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-avatar ion-icon {
+  font-size: 28px;
+  color: white;
+}
+
+.project-title {
+  font-size: 1.0rem;
+  font-weight: bold;
+}
+
+
+
+
+
+.progress-container {
+  display: flex;                /* Flexbox */
+  align-items: center;          /* Centré verticalement */
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;              /* petit espace au-dessus */
+}
+
+.progress-container ion-progress-bar {
+  flex: 1;                      /* prend tout l’espace dispo */
+  margin-right: 10px;           /* espace avant le % */
+}
+
+.progress-text {
+  white-space: nowrap;          /* évite retour à la ligne */
+  font-size: 0.9em;
+  font-weight: 500;
+}

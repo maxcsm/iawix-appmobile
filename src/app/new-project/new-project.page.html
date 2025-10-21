@@ -1,0 +1,139 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" icon="arrow-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nouveau projet</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true" style="background-color: #f5f6fa; padding-bottom: 200px;">
+
+  <div class="welcome-section">
+    <h2>🌟 Bienvenue dans votre assistant de création d’entreprise ! 🌟</h2>
+  </div>
+
+
+    <ion-row class="message-bubble ai">
+     {{ displayedMessage }}
+    </ion-row>
+
+
+  <ion-spinner name="bubbles" *ngIf="spinner"></ion-spinner>
+  <!-- Sélection du domaine -->
+<div *ngIf="showDomaine" >
+  <h3>Choisissez un domaine</h3>
+  <ion-row >
+    <ion-col size="6" *ngFor="let domain of domains">
+      <ion-card class="domain-card" (click)="selectDomain(domain.title)" style="min-height: 200px;">
+        <ion-card-header>
+          <ion-card-title>{{ domain.title }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          {{ domain.subtitle }}
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</div>
+
+
+
+  <!-- Sélection du budget -->
+  <div *ngIf="showBudget" class="section">
+    <h3>Quel est votre budget estimé ? 💸</h3>
+    <ion-row>
+      <ion-col size="6" *ngFor="let budget of budgets">
+        <ion-button expand="block" color="secondary" (click)="selectBudget(budget)">
+          {{ budget }} €
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </div>
+
+
+
+
+  <!-- Sélection du localisation -->
+<div *ngIf="showLocation" >
+  <h3>Choisissez la localisation</h3>
+  <ion-row>
+      <ion-col size="6" *ngFor="let location of locations">
+        <ion-button expand="block" color="secondary" (click)="selectLocation(location)">
+           {{location}}
+        </ion-button>
+      </ion-col>
+    </ion-row>
+</div>
+
+
+  <!-- Sélection du localisation -->
+<div *ngIf="showCible" >
+  <h3>Choisissez la cible</h3>
+  <ion-row>
+      <ion-col size="6" *ngFor="let cible of cibles">
+        <ion-button expand="block" color="secondary" (click)="selectCible(cible)">
+           {{cible}}
+        </ion-button>
+      </ion-col>
+    </ion-row>
+</div>
+
+
+
+  <!-- Données enregistrées & suggestions -->
+  <div *ngIf="jsonData" class="section">
+    <div [innerHTML]="aiSuggestions"></div>
+  </div>
+
+  <!-- Messages chat -->
+
+
+      <ion-row *ngFor="let msg of messages" [ngClass]="msg.sender">
+  <div class="message-bubble ai" *ngIf="msg.sender=='assistant'" [innerHTML]="msg.text"></div>
+      <div class="message-bubble user" *ngIf="msg.sender=='user'" [innerHTML]="msg.text"></div>
+
+
+    </ion-row>
+
+
+
+  <!-- Idées de business -->
+  <div *ngIf="ideas && ideas.length > 0" class="section">
+
+
+     <h3>🎯 Idées de business</h3>
+      <div class="welcome-section">
+    <div class="message-bubble ai">
+   Selectionnez une des idées ci-dessous
+    </div>
+    <ion-spinner name="bubbles" *ngIf="spinner"></ion-spinner>
+  </div>
+
+
+
+
+ <ion-card *ngFor="let idea of ideas">
+  <ion-card-header>
+    <ion-card-title>{{ idea.title }}</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    {{ idea.summary }}
+  </ion-card-content>
+  <div class="card-footer">
+    <ion-button class="select-btn" color="secondary" fill="solid" (click)="selectIdea(idea)">
+      Sélectionner
+      <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+    </ion-button>
+  </div>
+</ion-card>
+</div>
+
+
+
+
+
+  <div *ngIf="loading" class="spinner-overlay" class="section">
+    <ion-spinner name="bubbles"></ion-spinner>
+  </div>
+
+</ion-content>

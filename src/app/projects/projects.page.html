@@ -1,0 +1,96 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-title>🚀 Mes Projets</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" >
+  <ion-grid>
+    <ion-row>
+        <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12">
+      </ion-col>
+      <ion-col sizeLg="8" sizeMd="8" sizeSm="8" sizeXs="12">
+
+
+     <ion-card *ngFor="let item of posts" class="modern-card">
+      <ion-card-header (click)="edit($event, item)">
+        <div class="card-header-content">
+          <ion-avatar class="icon-avatar">
+            <ion-icon [name]="getProjectIcon(item.project_domain)"></ion-icon>
+          </ion-avatar>
+          <div>
+            <ion-card-title class="project-title">{{ item.project_title }}</ion-card-title>
+            <ion-badge color="secondary">{{ item.project_domain }}</ion-badge>
+
+
+
+
+
+          </div>
+        </div>
+
+           <div>
+
+
+             <div class="progress-container" style="max-width: 100%">
+             <ion-progress-bar [value]="item.avg_progress" color="success"></ion-progress-bar>
+             <span class="progress-text">{{ (item.avg_progress * 100).toFixed(2) }}%</span>
+            </div>
+
+
+          </div>
+      </ion-card-header>
+
+    </ion-card>
+
+
+<ion-card class="modern-card" (click)="addNewProject()">
+  <ion-card-header>
+    <div class="card-header-content" style="display: flex; align-items: center; justify-content: space-between;">
+
+      <!-- Badge à gauche -->
+      <div>
+        <ion-badge color="secondary">
+          <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+          Nouveau projet
+        </ion-badge>
+      </div>
+
+      <!-- Bouton à droite -->
+      <ion-button fill="clear" color="primary" (click)="addNewProject()">
+        <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+      </ion-button>
+
+    </div>
+  </ion-card-header>
+
+  <ion-card-content>
+    Je souhaite créer un nouveau projet
+  </ion-card-content>
+</ion-card>
+
+
+
+  <!-- Message si aucun projet -->
+
+
+<ion-card class="modern-card ion-margin-top ion-text-center" *ngIf="posts==0">
+     <ion-card-content>
+      <h1>😢 Oups !</h1>
+    <p>Aucun projet trouvé</p>
+  </ion-card-content>
+</ion-card>
+
+
+  <!-- Scroll infini -->
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Chargement..."></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+      </ion-col>
+      <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12">
+      </ion-col>
+    </ion-row>
+</ion-grid>
+
+</ion-content>

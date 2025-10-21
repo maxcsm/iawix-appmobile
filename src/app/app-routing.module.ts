@@ -1,0 +1,59 @@
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
+import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from 'src/providers/auth-guard.service';
+
+const routes: Routes = [
+  {
+  path: '',
+   loadChildren: () => import('./tabs/tabs.module').then(m => m.TabsPageModule)
+  },
+  {
+    path: 'login',
+    loadChildren: () => import('./login/login.module').then( m => m.LoginPageModule)
+  },
+  {
+    path: 'register',
+    loadChildren: () => import('./register/register.module').then( m => m.RegisterPageModule)
+  },
+  {
+    path: 'profil',
+    loadChildren: () => import('./profil/profil.module').then( m => m.ProfilPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'forgot-password',
+    loadChildren: () => import('./forgot-password/forgot-password.module').then( m => m.ForgotPasswordPageModule)
+  },
+  {
+    path: 'projects',
+    loadChildren: () => import('./projects/projects.module').then( m => m.ProjectsPageModule),
+      canActivate: [AuthGuard]
+  },
+  {
+    path: 'new-project',
+    loadChildren: () => import('./new-project/new-project.module').then( m => m.NewProjectPageModule),
+      canActivate: [AuthGuard]
+  },
+  {
+    path: 'chat/:projet_id/:assitant_id/:id',
+    loadChildren: () => import('./chat/chat.module').then( m => m.ChatPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'project/:id',
+    loadChildren: () => import('./project/project.module').then( m => m.ProjectPageModule)
+  },
+  {
+    path: 'new-project-form',
+    loadChildren: () => import('./new-project-form/new-project-form.module').then( m => m.NewProjectFormPageModule),
+    canActivate: [AuthGuard]
+  }
+];
+@NgModule({
+  imports: [
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}

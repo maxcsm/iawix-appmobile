@@ -1,0 +1,34 @@
+<ion-item>
+  <ion-icon
+    [name]="isDarkMode ? 'moon' : 'sunny'"
+    slot="start"
+    [color]="isDarkMode ? 'warning' : 'primary'">
+  </ion-icon>
+  <ion-label>
+    <h2>{{ isDarkMode ? 'Mode sombre' : 'Mode clair' }}</h2>
+    <p>{{ isDarkMode ? 'Interface sombre activée' : 'Interface claire activée' }}</p>
+  </ion-label>
+  <ion-toggle
+    (ionChange)="toggleTheme()"
+    slot="end"
+    [color]="isDarkMode ? 'warning' : 'primary'">
+  </ion-toggle>
+</ion-item>
+
+<!-- Version alternative avec bouton personnalisé -->
+<div class="theme-toggle-button" (click)="toggleTheme()">
+  <div class="toggle-container" [class.dark]="isDarkMode">
+    <div class="toggle-slider">
+      <ion-icon
+        name="sunny"
+        class="sun-icon"
+        [class.active]="!isDarkMode">
+      </ion-icon>
+      <ion-icon
+        name="moon"
+        class="moon-icon"
+        [class.active]="isDarkMode">
+      </ion-icon>
+    </div>
+  </div>
+</div>

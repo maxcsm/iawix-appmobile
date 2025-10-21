@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+      <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/projects" text="Mes projets"></ion-back-button>
+    </ion-buttons>
+
+
+    <ion-title>🚀 Mon projet</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+  <ion-grid>
+    <ion-row>
+        <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12">
+      </ion-col>
+      <ion-col sizeLg="8" sizeMd="8" sizeSm="8" sizeXs="12">
+
+
+  <!-- Liste des projets -->
+
+    <ion-card *ngFor="let item of posts" class="modern-card">
+      <ion-card-header >
+        <div class="card-header-content">
+
+          <div>
+            <ion-card-title class="project-title">{{ item.title }}</ion-card-title>
+            <ion-badge color="secondary">{{ item.domain }}</ion-badge>
+          </div>
+        </div>
+      </ion-card-header>
+      <ion-card-content>
+      {{item.content}}
+      <br >
+      Budget : <b>{{item.budget}} € </b><br >
+      Cible : <b>{{item.cible}}  </b><br >
+      Localisation : <b>{{item.location}}  </b><br >
+      </ion-card-content>
+
+
+    </ion-card>
+
+
+<div *ngFor="let item of assistants">
+  <ion-card class="modern-card" (click)="edit(item)">
+    <ion-card-header>
+      <!-- En-tête avec avatar + titre + badge -->
+      <div class="card-header-content">
+        <ion-avatar class="icon-avatar">
+          <ion-icon [name]="getProjectIcon(item.id)"></ion-icon>
+        </ion-avatar>
+        <div>
+          <ion-card-title class="project-title">{{ item.title }}</ion-card-title>
+          <!-- Badges selon la progression -->
+          <ion-badge color="light" *ngIf="item.progress == 0.0">Pas commencé</ion-badge>
+          <ion-badge color="secondary" *ngIf="item.progress > 0.0 && item.progress < 1.0">En cours</ion-badge>
+          <ion-badge color="success" *ngIf="item.progress == 1.0">Terminé</ion-badge>
+        </div>
+      </div>
+
+      <!-- Progress bar + % -->
+      <div class="progress-container">
+        <ion-progress-bar [value]="item.progress" color="success"></ion-progress-bar>
+        <span class="progress-text">{{ (item.progress * 100).toFixed(2) }}%</span>
+      </div>
+    </ion-card-header>
+  </ion-card>
+</div>
+
+
+
+      </ion-col>
+      <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12">
+      </ion-col>
+    </ion-row>
+</ion-grid>
+
+</ion-content>

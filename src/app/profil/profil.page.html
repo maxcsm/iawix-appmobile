@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-title>Profil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding" text-center>
+
+  <!-- Avatar -->
+  <ion-avatar style="margin: auto; width: 120px; height: 120px;">
+  <img src="assets/images/user.png" alt="Avatar">
+  </ion-avatar>
+
+  <h2> Profil </h2>
+
+  <!-- Section Apparence -->
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Apparence</ion-label>
+    </ion-list-header>
+
+    <!-- Ou version simple avec ion-toggle -->
+    <ion-item>
+      <ion-icon [name]="isDarkMode ? 'moon' : 'sunny'" slot="start"></ion-icon>
+      <ion-label>
+        <h2>Mode sombre</h2>
+        <p>Interface en thème sombre</p>
+      </ion-label>
+      <ion-toggle [(ngModel)]="isDarkMode"
+                  (ionChange)="toggleDarkMode()" slot="end">
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+
+
+
+  <ion-button expand="block" color="danger" (click)="logout()">
+    Déconnexion
+  </ion-button>
+
+</ion-content>

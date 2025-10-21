@@ -1,0 +1,91 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" >
+
+  <ion-grid>
+    <ion-row class="ion-justify-content-center ion-align-items-center" style="height: 100%;">
+      <ion-col sizeLg="4" sizeMd="6" sizeSm="8" sizeXs="12">
+
+        <ion-card class="ion-padding login-card">
+
+
+
+
+
+          <ion-card-header>
+            <ion-card-title class="ion-text-center">Informations du projet</ion-card-title>
+            <ion-card-subtitle class="ion-text-center">
+
+
+
+            <div class="welcome-section">
+    <h2> Je souhaite personnaliser ma création d’entreprise ! 🌟</h2>
+  </div>
+
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <form [formGroup]="onProjectForm" (ngSubmit)="submitForm()" novalidate>
+
+
+
+                <!-- Domaine -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Domaine </ion-label>
+                <ion-input formControlName="domain"></ion-input>
+              </ion-item>
+
+
+              <!-- Domaine -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Nom </ion-label>
+                <ion-input formControlName="title"></ion-input>
+              </ion-item>
+
+
+               <!-- Content -->
+              <ion-item lines="full" class="input-rounded">
+              <ion-label position="floating">Courte description du projet</ion-label>
+              <ion-textarea formControlName="content" autoGrow="true"></ion-textarea>
+              </ion-item>
+
+              <!-- Localisation -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Localisation</ion-label>
+                <ion-input formControlName="location"></ion-input>
+              </ion-item>
+
+              <!-- Budget -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Budget (en €)</ion-label>
+                <ion-input type="number"  formControlName="budget"></ion-input>
+              </ion-item>
+
+              <!-- Cible -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Cible</ion-label>
+                <ion-input formControlName="cible"></ion-input>
+              </ion-item>
+
+              <!-- Bouton -->
+              <ion-button expand="block" type="submit" color="primary" shape="round" class="ion-margin-top"
+                [disabled]="!onProjectForm.valid">
+                Suivant
+              </ion-button>
+
+            </form>
+          </ion-card-content>
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

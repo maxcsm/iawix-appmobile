@@ -1,0 +1,75 @@
+<ion-header >
+  <ion-toolbar >
+    <ion-title>iawix</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" >
+
+  <ion-grid >
+    <ion-row class="ion-justify-content-center">
+      <ion-col sizeLg="8" sizeMd="10" sizeSm="12">
+
+        <!-- Section de bienvenue -->
+        <div class="welcome-section ion-text-center">
+          <h1>👋 Bienvenue sur <span class="brand">iawix</span></h1>
+          <p>Créez et explorez vos projets avec l’aide de l’intelligence artificielle</p>
+        </div>
+
+        <!-- Boutons d’action -->
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-button expand="block"  shape="round" (click)="newproject()" class="cta-button">
+              🤖 Créer un projet avec l’assistant IA
+            </ion-button>
+          </ion-col>
+
+          <ion-col size="12" size-md="6">
+            <ion-button expand="block" color="light" shape="round" (click)="newprojectform()" class="cta-button-outline">
+              ✍️ Créer un projet manuellement
+            </ion-button>
+          </ion-col>
+        </ion-row>
+
+
+<div class="features-section" *ngIf="showmyprojets" >
+  <h2 class="ion-text-left ion-margin-bottom"> Mes projets en cours</h2>
+  <div class="scroll-container">
+    <div *ngFor="let feature of  posts" class="feature-card-horizontal" >
+      <div class="feature-text-below" (click)="edit($event, feature )">
+        <h3>{{ feature.project_domain}}</h3>
+        <p>{{ feature.project_title }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="features-section-banner">
+  <div *ngFor="let idea of allIdeas; let i = index"
+       [class.visible]="i === currentIdeaIndex"
+       class="idea">
+    {{ idea }}
+  </div>
+</div>
+
+<div class="features-section" style="padding-bottom: 50px;">
+  <h2 class="ion-text-left ion-margin-bottom"> Fonctionnalités principales</h2>
+  <div class="scroll-container">
+    <div *ngFor="let feature of features" class="feature-card-horizontal">
+      <div class="feature-image" [style.backgroundImage]="'url(' + feature.image + ')'"></div>
+      <div class="feature-text-below">
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.text }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</ion-col>
+</ion-row>
+</ion-grid>
+</ion-content>
+
+
+

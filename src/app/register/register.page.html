@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs" text=""></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="auth-content">
+
+  <ion-grid>
+    <ion-row class="ion-justify-content-center ion-align-items-center" style="height: 100%;">
+      <ion-col sizeLg="4" sizeMd="6" sizeSm="8" sizeXs="12">
+
+        <ion-card class="ion-padding login-card">
+          <ion-card-header>
+            <ion-card-title class="ion-text-center">  Inscription </ion-card-title>
+            <ion-card-subtitle class="ion-text-center">
+              Remplissez vos informations pour commencer
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <form [formGroup]="onRegisterForm1" (ngSubmit)="submitForm()" novalidate>
+
+
+                <!-- Prénom -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Prénom</ion-label>
+                <ion-input [(ngModel)]="firstname" formControlName="firstname"></ion-input>
+              </ion-item>
+
+                 <!-- Nom -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Nom</ion-label>
+                <ion-input [(ngModel)]="lastname" formControlName="lastname"></ion-input>
+              </ion-item>
+
+
+              <!-- Email -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Email</ion-label>
+                <ion-input type="email" [(ngModel)]="email" formControlName="email"></ion-input>
+              </ion-item>
+
+
+              <!-- Mot de passe -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Mot de passe</ion-label>
+                <ion-input type="password" [(ngModel)]="password" formControlName="password"></ion-input>
+              </ion-item>
+
+              <!-- CGU -->
+              <ion-item lines="none" class="ion-margin-top">
+                <ion-checkbox slot="start" [(ngModel)]="check1" formControlName="check1"></ion-checkbox>
+                <ion-label>J'accepte les <a href="#">Conditions générales</a></ion-label>
+              </ion-item>
+
+
+              <!-- Bouton -->
+              <ion-button expand="block" type="submit" color="primary" shape="round" class="ion-margin-top"
+                [disabled]="!onRegisterForm1.valid">
+                Suivant
+              </ion-button>
+
+            </form>
+          </ion-card-content>
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

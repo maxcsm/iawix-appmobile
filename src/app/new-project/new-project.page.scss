@@ -1,0 +1,96 @@
+ion-content {
+  --padding-start: 15px;
+  --padding-end: 15px;
+}
+
+.welcome-section {
+  margin: 20px 0;
+}
+
+.message-bubble {
+  padding: 12px 18px;
+  border-radius: 12px;
+  margin: 8px 0;
+  max-width: 100%;
+}
+
+.message-bubble.ai {
+  background-color: #e0f7fa;
+  align-self: flex-start;
+  text-align: left;
+  color:#555;
+}
+
+.message-bubble.user {
+  background-color: #dadada;
+  align-self: flex-end;
+  text-align: right;
+    color:#555;
+}
+
+.section {
+  margin-top: 20px;
+}
+
+
+.ideas-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.idea-card {
+  flex: 1 1 300px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.idea-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.idea-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.idea-summary {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.no-ideas {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+}
+.select-btn {
+  border-radius: 30px; /* rend le bouton très arrondi */
+  font-weight: 600;
+  text-transform: capitalize; /* optionnel pour style moderne */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.select-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+ion-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.card-footer {
+  display: flex;
+  justify-content: flex-end; /* bouton aligné à droite */
+  margin-top: 10px;
+}
