@@ -47,6 +47,7 @@ export class ProjectsPage implements OnInit {
   UrlImage: string="";
   iduser: any;
   categories: any;
+  urlImage: string;
 
   constructor
   ( public navCtrl: NavController,
@@ -61,6 +62,9 @@ export class ProjectsPage implements OnInit {
     private loadingCtrl: LoadingController,
     private localStore: LocalService ) {
     this.page=1;
+
+
+      this.urlImage=this.redditService.getUrlImage();
   }
 
   ngOnInit() {

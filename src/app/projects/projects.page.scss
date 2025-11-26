@@ -54,3 +54,68 @@
   white-space: nowrap;     /* évite que le texte ne passe à la ligne */
   font-size: 0.9em;
 }
+
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+/* Carte horizontale */
+.feature-card-horizontal {
+  padding-top: 20px;
+  flex: 0 0 240px; /* largeur fixe pour le scroll */
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.feature-card-horizontal:hover {
+  transform: translateY(-4px);
+}
+
+/* Image du haut */
+.feature-image {
+  background-size: cover;
+  background-position: center;
+  height: 200px;
+  width: 100%;
+}
+
+/* Texte en dessous */
+.feature-text-below {
+  margin-top: 15px;
+  text-align: left;
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--ion-color-medium);
+  }
+}
+
+
+.feature-image {
+  width: 300px;                /* ou auto / fixe selon ton layout */
+  height: 180px;              /* hauteur souhaitée */
+  padding-left: 2%;
+  box-sizing: border-box;
+
+  background-size: contain;   /* affiche le SVG en entier */
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 12px;
+  display: block;
+}

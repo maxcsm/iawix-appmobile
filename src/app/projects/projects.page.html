@@ -13,36 +13,8 @@
       <ion-col sizeLg="8" sizeMd="8" sizeSm="8" sizeXs="12">
 
 
-     <ion-card *ngFor="let item of posts" class="modern-card">
-      <ion-card-header (click)="edit($event, item)">
-        <div class="card-header-content">
-          <ion-avatar class="icon-avatar">
-            <ion-icon [name]="getProjectIcon(item.project_domain)"></ion-icon>
-          </ion-avatar>
-          <div>
-            <ion-card-title class="project-title">{{ item.project_title }}</ion-card-title>
-            <ion-badge color="secondary">{{ item.project_domain }}</ion-badge>
 
 
-
-
-
-          </div>
-        </div>
-
-           <div>
-
-
-             <div class="progress-container" style="max-width: 100%">
-             <ion-progress-bar [value]="item.avg_progress" color="success"></ion-progress-bar>
-             <span class="progress-text">{{ (item.avg_progress * 100).toFixed(2) }}%</span>
-            </div>
-
-
-          </div>
-      </ion-card-header>
-
-    </ion-card>
 
 
 <ion-card class="modern-card" (click)="addNewProject()">
@@ -69,6 +41,60 @@
     Je souhaite créer un nouveau projet
   </ion-card-content>
 </ion-card>
+
+
+    <ion-card *ngFor="let item of posts" class="modern-card" >
+      <ion-card-header (click)="edit($event, item)" style="background-color: white;">
+
+
+
+
+       <div class="feature-image" *ngIf="!item.imageError">
+  <img [src]="urlImage + '/' + item.image"
+       (error)="item.imageError = true"
+       class="feature-img"/>
+</div>
+
+
+
+<ion-avatar class="icon-avatar" *ngIf="item.imageError">
+  <ion-icon [name]="getProjectIcon(item.project_domain)"></ion-icon>
+</ion-avatar>
+
+
+
+
+
+      </ion-card-header>
+
+
+
+
+<ion-card-content>
+  <br>
+
+     <ion-card-title class="project-title">{{ item.project_name }}</ion-card-title>
+      <ion-card-title class="project-title">{{ item.project_subtitle }}</ion-card-title>
+            <small>{{ item.project_title }}</small> <br>
+            <ion-badge color="secondary">{{ item.project_domain }}</ion-badge>
+
+           <div>
+             <div class="progress-container" style="max-width: 100%">
+             <ion-progress-bar [value]="item.avg_progress" color="success"></ion-progress-bar>
+             <span class="progress-text">{{ (item.avg_progress * 100).toFixed(2) }}%</span>
+            </div>
+          </div>
+
+
+</ion-card-content>
+
+
+
+    </ion-card>
+
+
+
+
 
 
 

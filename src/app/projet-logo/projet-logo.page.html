@@ -1,0 +1,92 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/projects" text="Mes projets"></ion-back-button>
+    </ion-buttons>
+    <ion-title>🚀 Mes logos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12"></ion-col>
+      <ion-col sizeLg="8" sizeMd="8" sizeSm="8" sizeXs="12">
+
+    <ion-card class="ion-padding">
+  <ion-text>
+    <h2>💡 Comment ça marche ?</h2>
+    <p>
+      Cliquez sur "Créer un nouveau logo" pour générer automatiquement un logo.
+      Vous pourrez ensuite les parcourir, sélectionner votre préféré ou les supprimer selon vos préférences.
+    </p>
+  </ion-text>
+</ion-card>
+
+
+
+          <!-- Gros bouton création d'un nouveau post -->
+<ion-button expand="block" color="primary" size="medium" (click)="checkName()" class="ion-margin-vertical">
+  <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+  Créer un nouveau logo
+</ion-button>
+
+     <!-- Posts en grille 2 colonnes -->
+<ion-row>
+  <ion-col sizeLg="4" sizeMd="4" sizeSm="12" sizeXs="12" *ngFor="let item of posts">
+  <ion-card  class="social-post-card"  style="background-color: white;"
+  [ngClass]="{ 'selected-card': item.status == 1 }">
+
+      <img class="feature-image" [src]="urlImage + '/' + item.image" alt="Logo" />
+      <!-- Contenu -->
+      <ion-card-content>
+        <p>{{ item.content }}</p>
+      </ion-card-content>
+
+      <!-- Footer : Partage + Date -->
+      <ion-footer class="post-footer">
+
+          <ion-button
+  *ngIf="item.status != 1"
+  fill="clear"
+  size="small"
+  slot="end"
+  (click)="selectLogo(item)"
+>
+  <ion-icon name="add-circle-outline"></ion-icon> Sélectionner
+</ion-button>
+
+
+        <ion-text color="medium" class="post-date">
+          {{ item.created_at | date:'medium' }}
+        </ion-text>
+
+              <!-- Bouton supprimer en haut à droite -->
+        <ion-button fill="clear" size="small" slot="end" (click)="deletePost(item)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-footer>
+    </ion-card>
+  </ion-col>
+</ion-row>
+
+
+
+        <!-- Aucun post -->
+        <ion-card class="modern-card ion-margin-top ion-text-center" *ngIf="total==0">
+          <ion-card-content>
+            <h1>😢 Oups !</h1>
+            <p>Aucun logo trouvé</p>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Scroll infini -->
+        <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+          <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Chargement..."></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+
+      </ion-col>
+      <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12"></ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

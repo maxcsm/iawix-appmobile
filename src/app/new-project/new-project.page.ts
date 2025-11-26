@@ -113,11 +113,6 @@ sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-
-
-
-
-
   scrollToTop() {
     this.content.scrollToBottom(500); // 500ms for smooth scroll
   }
@@ -134,32 +129,11 @@ sleep(ms: number) {
   }
 
 
-
-
-
-
-
-async update(question:any) {
-  var data = {
-   title:question,
- }
- console.log(data);
- this.redditService.update("assistants", this.id,data)
- .toPromise()
- .then(async (response) =>
- {
-  console.log(response);
-
-})}
-
-
   // Vérifier si la réponse contient une source
   checkForSource(response: string): boolean {
     const sourcePattern = /†source】./;
     return sourcePattern.test(response);
   }
-
-
 
   searchForAnySource(response: string): boolean {
     const sourcePattern = /\[\d+:\d+†source\]/;
@@ -175,32 +149,6 @@ scrollToBottom() {
 
 
 
-async askAI() {
-  console.log("-------- Send message -----------")
-  const loader = await this.loadingController.create({});
-    loader.present();
-  var data = JSON.stringify({
-    content:this.userInput,
-    thread_id :this.thread_id
-    });
-
-  console.log(data);
-  this.update(this.userInput);
-  this.redditService.addPost("addMessageToThread",data)
-  .subscribe(async (response) => {
- console.log("----------------response add---------------");
-
-   console.log(response);
-   setTimeout(() => {
-   this.runAI();
-    this.userInput="";
-    loader.dismiss();
-   }, 200);
-
-
-  })
-
-}
 
 
  extractJSON(text: string): any | null {
@@ -219,46 +167,6 @@ async askAI() {
   }
 }
 
-async runAI() {
-  this.getSpinner();
-  this.aiResponse = '';
-  this.messages.push({ text: this.userInput, sender: 'user' });
-
-const finalResponse = await this.openaiService.getFinalAIResponse(this.thread_id, this.assistant_id, this.userInput);
-
-const finalJSON = this.extractJSON(finalResponse);
-console.log('✅ JSON final :', finalJSON);
-this.ideas = finalJSON; // prêt pour *ngFor
-console.log('✅ Réponse finale JSON :', this.ideas);
-
-
-}
-
-async CreateAssistant(){
-  var data = JSON.stringify({
-      title : "test",
-      //userid :this.iduser,
-      //category : "chat"
-    });
-    console.log(data);
-    const loader = await this.loadingController.create({
-      message: 'Chargement en cours',
-      });
-      loader.present();
-  this.redditService.addPost("assitant_create_withoutfile",data)
-  .subscribe(async (response) => {
-    setTimeout(() => {
-     loader.dismiss();
-      this.thread_id=response.thread_id;
-      this.assistant_id=response.assitantid;
-     }, 1000);
-  })
-}
-
-
-
-
-
   selectDomain(domain: string) {
     this.formData.domain = domain;
     this.showDomaine = false;
@@ -269,7 +177,6 @@ async CreateAssistant(){
    }, 1000);
 
   }
-
   async selectBudget(budget: number) {
     this.formData.budget = budget;
     this.jsonData = this.formData;
@@ -280,8 +187,6 @@ async CreateAssistant(){
     this.showLocation = true;
    }, 1000);
   }
-
-
     selectLocation(location: string) {
     this.formData.location = location;
     this.showLocation = false;
@@ -291,11 +196,6 @@ async CreateAssistant(){
     this.showCible = true;
    }, 1000);
   }
-
-
-
-
-
     selectCible(cible: string) {
     this.formData.cible = cible;
     this.showCible = false;
@@ -305,11 +205,6 @@ async CreateAssistant(){
    }, 1000);
 
   }
-
-
-
-
-
 
   async searchIdea(){
   this.userInput=`Je souhaite créer une entreprise dans le domaine ${this.formData.domain}  en ${this.formData.location} avec un budget de ${this.formData.budget} € pour ${this.formData.cible}.

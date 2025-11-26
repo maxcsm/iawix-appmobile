@@ -13,7 +13,7 @@ import { AlertController, ToastController } from '@ionic/angular';
 export class OpenaiService {
 
 
-  apiKeyData:any= "";
+  apiKeyData:any= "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";
   //private openai: OpenAIApi;
   private baseUrl = 'https://api.openai.com/v2';
   fullText: string = ''; // Le texte complet, avec retour à la ligne après chaque point.

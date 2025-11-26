@@ -52,6 +52,7 @@ export class ChatPage implements OnInit {
   projet_id: any;
   project: any;
   assistant_id_db: any;
+  assistant_id: any;
 
 
 
@@ -88,7 +89,7 @@ export class ChatPage implements OnInit {
      let projet_id=params['projet_id'];
      let assistant_id=params['assitant_id'];
      let module_id=params['id'];
-
+    this.assistant_id=params['assitant_id'];
 
      this.getProject(projet_id);
 
@@ -351,8 +352,6 @@ if (this.aiResponse.includes('\n')) {
 
 
 correctWord(word: string, index: number) {
-
-
   var data = JSON.stringify({
     text : this.userInput,
   });
@@ -371,20 +370,11 @@ correctWord(word: string, index: number) {
 
 
   onInputChange() {
-
-
-    console.log(" CHANGE ----")
     if (!this.userInput.endsWith(' ')) return;
-
     const words = this.userInput.trim().split(/\s+/);
     const lastWord = words[words.length - 1];
-
     if (lastWord.length < 2) return; // Ignore petits mots (ex: "le", "de", etc.)
-
-
     this.correctWord(lastWord, words.length - 1);
-
-
   }
 
 
@@ -445,39 +435,26 @@ stopListening() {
 
 
 
-
-
-/*
-async CreateAssistantThreadByFile(){
+  async export() {
+  console.log("-------- Send message -----------")
+  const loader = await this.loadingController.create({});
+  loader.present();
   var data = JSON.stringify({
-      vector_store_id: this.vectorStoreId,
-      title : this.title,
-      userid :this.iduser,
-      category : "Tous les fichiers"
-    });
-
-  console.log(data);
-  const loader = await this.loadingController.create({
-  message: 'Chargement en cours',
+  assistant_id: this.assistant_id,
+  thread_id :this.thread_id
   });
 
-  loader.present();
-  this.redditService.addPost("CreateAssistantThreadByFile",data)
+  this.redditService.addPost("runAndDownload",data)
   .subscribe(async (response) => {
-    console.log(response);
-  //  this.newAssitant=response.assitantid;
-  //  this.newthread_id=response.thread_id;
+   console.log(response);
+   setTimeout(() => {
+loader.dismiss();
 
-    setTimeout(() => {
-   //   this.loadData(file_id_db);
-      console.log(response.assistant.id);
-      loader.dismiss();
-       this.router.navigateByUrl('/chat-doc/'+response.assistant.id);
-     }, 1000);
+   }, 200);
   })
+
 }
 
-*/
 
 
 }

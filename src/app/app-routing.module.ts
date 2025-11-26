@@ -47,6 +47,22 @@ const routes: Routes = [
     path: 'new-project-form',
     loadChildren: () => import('./new-project-form/new-project-form.module').then( m => m.NewProjectFormPageModule),
     canActivate: [AuthGuard]
+  },
+  {
+    path: 'projet-logo/:id',
+    loadChildren: () => import('./projet-logo/projet-logo.module').then( m => m.ProjetLogoPageModule)
+  },
+  {
+    path: 'projet-reseaux/:id',
+    loadChildren: () => import('./projet-reseaux/projet-reseaux.module').then( m => m.ProjetReseauxPageModule)
+  },
+  {
+    path: 'projet-name/:id',
+    loadChildren: () => import('./projet-name/projet-name.module').then( m => m.ProjetNamePageModule)
+  },
+  {
+    path: 'modal-newpostreseaux',
+    loadChildren: () => import('./modal-newpostreseaux/modal-newpostreseaux.module').then( m => m.ModalNewpostreseauxPageModule)
   }
 ];
 @NgModule({

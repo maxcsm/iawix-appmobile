@@ -13,7 +13,7 @@ export class RedditService {
   private baseUrl = environment.apiUrl;
 
   URLbase = "http://127.0.0.1:8000";
-  URLImage = "https://api5.alpes-solutech.fr/images/";
+  URLImage = "https://api2.alpes-solutech.fr/";
 
 
   language: string = "EN";
@@ -90,7 +90,7 @@ export class RedditService {
 
   update(table: string,id: string, data: any): Observable<any> {
     return this.http
-      .put<any>(this.URLbase+table+'/'+id,data,this.httpOptions)
+      .put<any>(`${environment.apiUrl}/`+table+'/'+id,data,this.httpOptions)
       .pipe(retry(2),catchError(this.handleError))
   }
 
@@ -166,7 +166,7 @@ export class RedditService {
 
   getDataBypageByUser(id:number, page: string | number, table: string, per_page: string | number, order_id: string, order_by: string, category: string | number, status: string | number, filter: string): Observable<any> {
     return this.http
-      .get<any>(this.URLbase + table +'/'+id+'?page=' + page + '&per_page=' + per_page + '&order_id=' + order_id + '&order_by=' + order_by + '&category=' + category+'&status=' + status+  '&filter=' + filter)
+      .get<any>(`${environment.apiUrl}/`+ table +'/'+id+'?page=' + page + '&per_page=' + per_page + '&order_id=' + order_id + '&order_by=' + order_by + '&category=' + category+'&status=' + status+  '&filter=' + filter)
       .pipe(retry(2), catchError(this.handleError))
   }
 

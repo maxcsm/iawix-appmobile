@@ -1,0 +1,139 @@
+
+.modern-card {
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  margin: 16px;
+  transition: transform 0.2s ease-in-out;
+}
+.modern-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-avatar {
+  background: linear-gradient(135deg, #838282 0%, #0163aa 100%);
+  padding: 12px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-avatar ion-icon {
+  font-size: 28px;
+  color: white;
+}
+
+.project-title {
+  font-size: 1.0rem;
+  font-weight: bold;
+}
+
+
+
+
+
+.progress-container {
+  display: flex;                /* Flexbox */
+  align-items: center;          /* Centré verticalement */
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;              /* petit espace au-dessus */
+}
+
+.progress-container ion-progress-bar {
+  flex: 1;                      /* prend tout l’espace dispo */
+  margin-right: 10px;           /* espace avant le % */
+}
+
+.progress-text {
+  white-space: nowrap;          /* évite retour à la ligne */
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+
+.social-post-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  .post-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+  }
+
+  ion-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+  }
+
+  ion-card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+
+  ion-badge {
+    font-size: 0.8rem;
+  }
+
+  ion-card-content {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #333;
+  }
+
+  .post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+  }
+
+  .post-date {
+    font-size: 0.8rem;
+  }
+
+
+  .post-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px; /* taille fixe ou selon ton design */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f0f0;
+}
+
+.post-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+
+
+}
+.selected-card {
+  border: 3px solid #3880ff; /* Bleu Ionic */
+  box-shadow: 0 0 10px rgba(56, 128, 255, 0.6);
+  border-radius: 12px;
+}

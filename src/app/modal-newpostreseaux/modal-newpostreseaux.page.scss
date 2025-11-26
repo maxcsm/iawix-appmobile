@@ -1,0 +1,21 @@
+.buttons-row {
+  margin-top: 16px;
+}
+ion-item {
+  --inner-padding-end: 12px;
+}
+
+
+
+.word-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;             // espace entre les boutons
+  justify-content: space-between;
+  width: 100%;
+}
+
+.word-buttons ion-button {
+  flex: 1;              // chaque bouton s'adapte pour bien remplir la ligne
+  text-transform: none; // évite les MAJUSCULES forcées
+}

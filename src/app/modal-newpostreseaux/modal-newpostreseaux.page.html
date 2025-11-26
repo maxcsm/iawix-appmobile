@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Créer un post</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Annuler</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <p class="text-muted">Sélectionnez un ton pour générer votre post :</p>
+
+  <div class="tone-buttons">
+    <ion-button expand="block" fill="outline"
+      [color]="selectedTone === 'professionnel' ? 'primary' : 'medium'"
+      (click)="selectTone('professionnel')">
+      Professionnel
+    </ion-button>
+
+    <ion-button expand="block" fill="outline"
+      [color]="selectedTone === 'humoristique' ? 'primary' : 'medium'"
+      (click)="selectTone('humoristique')">
+      Humoristique
+    </ion-button>
+
+    <ion-button expand="block" fill="outline"
+      [color]="selectedTone === 'decale' ? 'primary' : 'medium'"
+      (click)="selectTone('decale')">
+      Décalé
+    </ion-button>
+
+    <ion-button expand="block" fill="outline"
+      [color]="selectedTone === 'enfantin' ? 'primary' : 'medium'"
+      (click)="selectTone('enfantin')">
+      Enfantin
+    </ion-button>
+  </div>
+
+<ion-item lines="full" class="ion-margin-top">
+  <ion-label position="stacked">Nombre de mots souhaités</ion-label>
+
+  <div class="word-buttons">
+
+    <ion-button
+      fill="outline"
+      [color]="wordCount === 20 ? 'primary' : 'medium'"
+      (click)="setWordCount(20)">
+      ~20 mots
+    </ion-button>
+
+    <ion-button
+      fill="outline"
+      [color]="wordCount === 40 ? 'primary' : 'medium'"
+      (click)="setWordCount(40)">
+      ~40 mots
+    </ion-button>
+
+    <ion-button
+      fill="outline"
+      [color]="wordCount === 80 ? 'primary' : 'medium'"
+      (click)="setWordCount(80)">
+      ~80 mots
+    </ion-button>
+
+    <ion-button
+      fill="outline"
+      [color]="wordCount === 120 ? 'primary' : 'medium'"
+      (click)="setWordCount(120)">
+      ~120 mots
+    </ion-button>
+
+  </div>
+</ion-item>
+
+
+  <div class="buttons-row">
+    <ion-button expand="block" color="primary" (click)="confirm()" >
+      <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+      Confirmer
+    </ion-button>
+  </div>
+
+</ion-content>
