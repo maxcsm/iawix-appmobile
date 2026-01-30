@@ -2,13 +2,16 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonContent, IonicModule, LoadingController } from '@ionic/angular';
+import { IonContent, IonicModule, LoadingController, ModalController } from '@ionic/angular';
 import { LocalService } from 'src/providers/local.service';
 import { OpenaiService } from 'src/providers/openai.service';
 import { RedditService } from 'src/providers/reddit-service';
 import { SpeechRecognition } from '@ionic-native/speech-recognition/ngx';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { ProjectEditModal } from '../project-edit-modal/project-edit-modal.page';
+import { ChatPage } from '../chat/chat.page';
+
 @Component({
   selector: 'app-project',
   templateUrl: './project.page.html',
@@ -71,6 +74,8 @@ export class ProjectPage implements OnInit {
   chatPromptContent: string = '';
   originalPrompt: string = '';
   isChanged: boolean = false;
+  modalInstance: any =null;
+  step: any=0;
   constructor(
     public redditService:RedditService,
     public loadingController:LoadingController,
@@ -78,10 +83,10 @@ export class ProjectPage implements OnInit {
     private localStore: LocalService,
     private route: ActivatedRoute,
     private speechRecognition: SpeechRecognition,
-    private router: Router) {
-
-         this.urlImage=this.redditService.getUrlImage();
-     }
+    private router: Router,
+    private modalController: ModalController) {
+    this.urlImage=this.redditService.getUrlImage();
+    }
 
 
   async ngOnInit() {
@@ -105,7 +110,15 @@ export class ProjectPage implements OnInit {
          this.chatPromptContent=this.posts[0].content;
 
          this.originalPrompt = this.chatPromptContent;
+
+
+        this.step=1;
         /// this.getHistorique(loader);
+
+      setTimeout(async () => {
+        this.openAssistantChatBot();
+    }, 3000);
+
         })
       }
 
@@ -134,7 +147,6 @@ export class ProjectPage implements OnInit {
 
    async edit(item: any) {
     console.log(item.assistant_id);
-  console.log(item.module_id);
     if(item.id== 6){
     this.router.navigateByUrl('/projet-reseaux/'+this.id);
     } else if (item.id== 5){
@@ -143,6 +155,8 @@ export class ProjectPage implements OnInit {
     this.router.navigateByUrl('/chat/'+this.id+'/'+ item.module_id +'/'+ item.id);
    }
   }
+
+
 
   async goName() {
     this.router.navigateByUrl('/projet-name/'+this.id);
@@ -183,7 +197,6 @@ export class ProjectPage implements OnInit {
 
   // Enregistrer le texte
   async savePrompt() {
-
       const loading = await this.loadingController.create({
       message: 'Enregistrement en cours ...',
       spinner: 'bubbles',
@@ -193,8 +206,6 @@ export class ProjectPage implements OnInit {
     // Ici tu peux appeler ton API Laravel pour sauvegarder
     this.originalPrompt = this.chatPromptContent;
     this.isChanged = false;
-
-
      var data = JSON.stringify({
       content : this.chatPromptContent,
     });
@@ -208,8 +219,119 @@ export class ProjectPage implements OnInit {
   })
   }
 
+  async editProject() {
+    const modal = await this.modalController.create({
+      component: ProjectEditModal,
+      componentProps: {
+        project: this.posts[0]
+      }
+    });
+    modal.onDidDismiss().then((result) => {
+      if (result.role === 'save' && result.data) {
+        this.updateProject(result.data);
+      }
+    });
+    return await modal.present();
+  }
+
+  async updateProject(updatedProject: any) {
+    const loading = await this.loadingController.create({
+      message: 'Enregistrement en cours ...',
+      spinner: 'bubbles',
+    });
+    await loading.present();
+    console.log('Prompt sauvegardé:',  updatedProject);
+    // Ici tu peux appeler ton API Laravel pour sauvegarder
+
+     var data = JSON.stringify({
+      cible: updatedProject.cible,
+      budget: updatedProject.budget,
+      content: updatedProject.content,
+      domain: updatedProject.domain,
+      location: updatedProject.location,
+      name: updatedProject.name,
+      subtitle: updatedProject.subtitle,
+      title: updatedProject.title,
+      image1: updatedProject.image1,
+
+    });
+
+    console.log(data);
+  this.redditService.update("projects",updatedProject.id, data)
+  .subscribe(async (response) => {
+    console.log(response);
+    setTimeout(() => {
+
+    this.getdata();
+    loading.dismiss();
+     }, 50);
+  })
+  }
 
 
+
+
+async openAssistantChatBot() {
+
+  console.log( "Ouverture ");
+
+  if (this.modalInstance) {
+    await this.closeAssistant();
+  }
+
+
+  this.modalInstance = await this.modalController.create({
+    component: ChatPage,
+    componentProps: {
+      projet_id: this.id,
+      assistant_id: 'asst_thkGd58h1CPVzUmGd64Mro1o',
+      module_id: 7,
+      step:this.step
+
+    },
+    cssClass: 'ai-assistant-modal',
+    breakpoints: [0, 1],
+    initialBreakpoint: 1,
+    handle: false,
+    backdropDismiss: true,
+    showBackdrop: true
+  });
+
+
+
+    // ✅ AJOUT ICI
+  this.modalInstance.onDidDismiss().then((data: { data: any; }) => {
+
+    console.log("Chatbot fermé");
+
+    if (data?.data) {
+      console.log("Données retournées :", data.data);
+
+      // Exemple :
+      // this.lastStepCompleted = data.data.step;
+      // this.refreshProject();
+    }
+
+    this.modalInstance = null;
+  });
+
+  return await this.modalInstance.present();
+}
+
+
+
+
+
+  async closeAssistant() {
+    if (this.modalInstance) {
+      await this.modalInstance.dismiss();
+      this.modalInstance = null;
+    }
+  }
+
+  isOpen(): boolean {
+    return this.modalInstance !== null;
+  }
 
   }
 

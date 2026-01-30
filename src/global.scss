@@ -86,3 +86,51 @@ ion-header ion-toolbar {
   background: linear-gradient(135deg, #6a11cb, #2575fc) !important;
   color: #fff !important;
 }
+
+
+ion-modal::part(content) {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px) saturate(130%);
+}
+
+ion-modal {
+  --backdrop-opacity: 0.4;
+}
+
+
+.info-text {
+  font-size: 14px;  /* Très petit */
+  display: block;
+  margin-top: 4px;
+  margin-left: 4px; /* Gris discret */
+}
+
+
+.ai-assistant-modal {
+  --width: 420px;
+  --height: 100%;
+  --border-radius: 0px;
+  --box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.ai-assistant-modal::part(content) {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 420px;
+  max-width: 100%;
+  transform: translateX(100%);
+  animation: slideInRight 0.35s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

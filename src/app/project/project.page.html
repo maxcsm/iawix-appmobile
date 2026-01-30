@@ -1,11 +1,11 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="secondary">
+  <ion-toolbar color="secondary"  mode="ios">
       <ion-buttons slot="start">
       <ion-back-button  text="Mes projets"></ion-back-button>
     </ion-buttons>
 
 
-    <ion-title>🚀 Mon projet</ion-title>
+    <ion-title> Mon projet</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -18,7 +18,7 @@
 
 <ion-row>
   <!-- Colonne gauche : Input + image -->
-  <ion-col sizeLg="4" sizeMd="4" sizeSm="12" sizeXs="12">
+  <ion-col sizeLg="3" sizeMd="3" sizeSm="12" sizeXs="12">
 
 
     <!-- Liste des projets avec image -->
@@ -35,7 +35,7 @@
   </ion-col>
 
   <!-- Colonne droite : détails -->
-  <ion-col sizeLg="8" sizeMd="8" sizeSm="12" sizeXs="12">
+  <ion-col sizeLg="9" sizeMd="9" sizeSm="12" sizeXs="12">
     <ion-card *ngFor="let item of posts" class="modern-card">
       <ion-card-header>
         <div class="card-header-content">
@@ -52,41 +52,22 @@
         Budget : <b>{{item.budget}} €</b><br>
         Cible : <b>{{item.cible}}</b><br>
         Localisation : <b>{{item.location}}</b><br>
+        Description : <b>{{item.content}}</b><br>
 
 
 
-      </ion-card-content>
-    </ion-card>
-
-      <ion-card *ngFor="let item of posts" class="modern-card-header">
-
-      <ion-card-content>
-
-
-<!-- Zone prompt ChatGPT -->
-<div class="prompt-container">
-  <ion-item lines="full" class="prompt-input">
-    <ion-label position="stacked">Décrivez votre projet</ion-label>
-    <ion-textarea
-      [(ngModel)]="chatPromptContent"
-      placeholder="Décrivez votre projet ici..."
-      auto-grow="true"
-      rows="4"
-      (ionChange)="onPromptChange()">
-    </ion-textarea>
-  </ion-item>
-
-  <!-- Bouton enregistrer aligné en bas à droite -->
-  <div class="prompt-actions">
-    <ion-button fill="solid" color="primary" size="small" (click)="savePrompt()">
-      <ion-icon slot="start" name="star-outline"></ion-icon>
-      Enregistrer
+    <div class="prompt-actions" slot="end">
+    <ion-button fill="solid" color="primary" size="small" slot="end" (click)="editProject()">
+  <ion-icon slot="end" name="edit-outline"></ion-icon>
+   Modifier le projet
     </ion-button>
   </div>
-</div>
+
+
 
       </ion-card-content>
     </ion-card>
+
   </ion-col>
 
 
@@ -173,7 +154,9 @@
 </div>
 
 
-
+<div class="features-section">
+  <h6 class="ion-text-left ion-margin-bottom"> Mes documents </h6>
+</div>
 
 
 
@@ -203,8 +186,6 @@
     </ion-card-header>
   </ion-card>
 </div>
-
-
 
 
 

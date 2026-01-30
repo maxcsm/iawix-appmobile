@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar mode="ios" color="secondary">
+    <ion-buttons slot="start">
+      <ion-menu-button ></ion-menu-button>
+    </ion-buttons>
+    <ion-title> Mes suggestions </ion-title>
+     <ion-buttons slot="end" >
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+  <ion-content>
+
+
+      <ion-grid >
+    <ion-row class="ion-justify-content-center">
+      <ion-col sizeLg="8" sizeMd="10" sizeSm="12">
+
+
+
+
+<ion-list class="ion-padding login-card" style="margin-bottom: 20px;">
+  <ion-item lines="none">
+    <ion-icon name="information-circle-outline" slot="start" style="font-size: 16px; color: var(--ion-color-primary);"></ion-icon>
+    <ion-text class="info-text ion-text-wrap">
+      <small>Retrouvez ici des suggestions en fonction de vos derniers projets créés. Chaque suggestion peut être rapidement transformée en projet concret.</small>
+    </ion-text>
+  </ion-item>
+</ion-list>
+
+
+
+
+
+    <ion-list  *ngIf="total<1" class="ion-padding login-card">
+      <ion-item lines="none" style="text-align: center;">
+          <ion-text class="ion-text-wrap">
+            <b> Vous n'avez aucune suggestion </b> <br>
+          </ion-text>
+
+          <img src="../assets/notifs-nul.png"
+height="100%"
+width="50px"
+margin-top="100px"
+background-size="cover"
+background-repeat="no-repeat"
+background-attachment="fixed"
+background-position="center" />
+      </ion-item>
+    </ion-list>
+
+    <ion-list *ngIf="total>0" >
+      <ion-item button *ngFor="let item of posts" [color]="item.seen==0 ?'light':'medium' " (click)="view($event, item)">
+        <ion-thumbnail slot="start" >
+
+          <ion-icon [name]="getProjectIcon(3)" style="width: 20px;"></ion-icon>
+
+        </ion-thumbnail>
+
+        <ion-label >
+          <ion-text class="ion-text-wrap" >
+            <b> {{item.title}} </b> <br>
+            <small> {{ item.body| slice:0:100 }}{{ item.body.length > 100 ? '…' : '' }}  </small><br>
+          </ion-text>
+          <ion-text class="ion-text-wrap">
+            <small>  le <b>{{item.created_at| date: 'dd/MM/yyyy'}}</b> à <b> {{item.created_at| date:'HH:mm' }} </b>  </small>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Chargement..."> </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+
+</ion-col>
+</ion-row>
+</ion-grid>
+  </ion-content>
+
+
+

@@ -11,8 +11,6 @@ export class AppComponent {
   constructor(private themeService: ThemeService) {}
 
 
-
-
 ngOnInit() {
   this.themeService.darkMode$.subscribe(isDark => {
     console.log('Mode sombre:', isDark); // ✅ Réactif

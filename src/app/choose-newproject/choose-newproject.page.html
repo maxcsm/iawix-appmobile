@@ -1,0 +1,50 @@
+<ion-header translucent class="picker-header">
+<ion-toolbar>
+<ion-buttons slot="start">
+<ion-button fill="clear" (click)="cancel()" aria-label="Fermer la fenêtre">
+<ion-icon slot="icon-only" name="close"></ion-icon>
+</ion-button>
+</ion-buttons>
+<ion-title> Nouveau projet</ion-title>
+
+</ion-toolbar>
+</ion-header>
+
+
+<ion-content class="picker-content">
+<ion-list>
+
+<div class="welcome-section ion-text-center">
+<p>Créez et explorez vos projets avec l’aide de l’intelligence artificielle</p>
+</div>
+
+<ion-item  button class="picker-item" (click)="newproject()">
+<ion-label>
+<h3 class="title">   Créer un projet avec l’assistant IA </h3>
+<p>Automatique </p>
+<p>1 min </p>
+</ion-label>
+<ion-button slot="end" fill="clear" >
+🤖
+</ion-button>
+</ion-item>
+
+
+
+<ion-item  button class="picker-item" (click)="newprojectform()">
+<ion-label>
+<h3 class="title"> Créer un projet manuellement </h3>
+<p>En ajoutant vos données </p>
+<p>2 min </p>
+</ion-label>
+<ion-button slot="end" fill="clear" >
+✍️
+</ion-button>
+</ion-item>
+
+
+
+</ion-list>
+
+</ion-content>
+

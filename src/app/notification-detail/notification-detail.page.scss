@@ -1,0 +1,25 @@
+.title-appointement {
+    position: absolute;
+    z-index: inherit;
+    font-size: 25px;
+    text-align: center;
+   }
+
+   .container-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -85px;
+    height: 75px;
+  }
+
+  .item ion-thumbnail {
+
+    width: 23px;
+    height: 29px;
+    img {
+      width: 23px;
+      height: 29px;
+    }
+}

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { IonContent, IonicModule, LoadingController } from '@ionic/angular';
+import { IonContent, IonicModule, LoadingController, ModalController } from '@ionic/angular';
 import { LocalService } from 'src/providers/local.service';
 import { OpenaiService } from 'src/providers/openai.service';
 import { RedditService } from 'src/providers/reddit-service';
@@ -49,13 +49,18 @@ export class ChatPage implements OnInit {
   text = '';
   isListening = false;
   matches: string[] = [];
-  projet_id: any;
+
   project: any;
   assistant_id_db: any;
-  assistant_id: any;
 
 
 
+
+
+  @Input() projet_id!: string;
+  @Input() assistant_id!: string;
+  @Input() module_id!: number;
+  @Input() step!: number;
   constructor(
     public redditService:RedditService,
     public loadingController:LoadingController,
@@ -63,13 +68,13 @@ export class ChatPage implements OnInit {
     private localStore: LocalService,
     private route: ActivatedRoute,
     private router: Router,
-    private speechRecognition: SpeechRecognition
+    private speechRecognition: SpeechRecognition,
+    private modalCtrl: ModalController
   ) {}
 
   ionViewWillEnter(){
     this.userInput="";
   }
-
 
   async checkPermission() {
   const hasPermission = await this.speechRecognition.hasPermission();
@@ -78,24 +83,44 @@ export class ChatPage implements OnInit {
   }
 }
 
-
-
-  async ngOnInit() {
+async ngOnInit() {
     const loader = await this.loadingController.create({
       message: 'Chargement en cours',
       });
       loader.present();
+
+
+       if (this.projet_id) {
+      console.log("Depuis MODAL");
+      console.log(this.projet_id);
+      console.log(this.assistant_id);
+  console.log(this.step);
+
+    this.getProject(this.projet_id);
+    this.CreateAssistant(this.projet_id,this.assistant_id,this.module_id, loader);
+    }
+
+    // ✅ Cas 2 : ouverture par URL
+    else {
+
+      console.log("Depuis URL");
     this.route.params.subscribe(params => {
-     let projet_id=params['projet_id'];
-     let assistant_id=params['assitant_id'];
-     let module_id=params['id'];
-    this.assistant_id=params['assitant_id'];
-
-     this.getProject(projet_id);
+    let projet_id=params['projet_id'];
+    let assistant_id=params['assitant_id'];
+    let module_id=params['id'];
 
 
-     this.CreateAssistant(projet_id,assistant_id,module_id, loader);
+
+
+    console.log("-----Projet ID----:", projet_id);
+    console.log("-----Assistant ID----:", assistant_id);
+    console.log("-----Module ID----:", module_id);
+
+
+    this.getProject(projet_id);
+    this.CreateAssistant(projet_id,assistant_id,module_id, loader);
     });
+  }
 
     this.checkPermission();
   }
@@ -180,6 +205,28 @@ async CreateAssistant(projet_id:any, assistant_id: string, module_id:number, loa
         loader.dismiss();
 
         }
+
+
+         if(module_id==7){
+
+
+          console.log("-----------Module 7 -----:");
+
+        this.userInput=`Je suis à l'etape ${ this.step} du développement de mon projet.
+        Secteur d’activité : ${ this.project[0].domain}
+        Produits ou services proposés : ${ this.project[0].content}
+        Capitaux propres : ${ this.project[0].budget}
+        Objectifs financiers :  5 ans
+        Cible (clients visés) :  ${ this.project[0].cible}
+        Localisation : ${ this.project[0].location} `;
+
+
+        console.log("-----------User Input -----:", this.userInput);
+        this.askAI();
+        loader.dismiss();
+
+        }
+
 
         } else {
 
@@ -455,7 +502,12 @@ loader.dismiss();
 
 }
 
-
+closeChat() {
+  this.modalCtrl.dismiss({
+    step: this.module_id,
+    status: 'completed'
+  });
+}
 
 }
 

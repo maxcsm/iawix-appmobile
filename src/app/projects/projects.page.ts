@@ -31,7 +31,7 @@ export class ProjectsPage implements OnInit {
   items: any;
   posts: any;
   page:number;
-  status:any="";
+  status:any="1";
   filter:string="";
   wordid: any="";
   total:number=0;
@@ -48,6 +48,8 @@ export class ProjectsPage implements OnInit {
   iduser: any;
   categories: any;
   urlImage: string;
+  viewFilter: string = 'published';
+
 
   constructor
   ( public navCtrl: NavController,
@@ -75,9 +77,6 @@ export class ProjectsPage implements OnInit {
   ionViewWillEnter(){
    this.getData();
   }
-
-
-
 
 
 
@@ -228,6 +227,66 @@ async delete(event: any, item: { project_id: number; }) {
       return 'sparkles-outline'; // Icône moderne générique
   }
 }
+
+
+
+applyFilters() {
+ if (this.viewFilter === 'published') {
+      this.status =  1;
+       this.getData();
+    } else if (this.viewFilter === 'draft') {
+      this.status =  0;
+       this.getData();
+    } else {
+      this.status =  "all";
+ this.getData();
+    }
+}
+
+
+
+
+async archiveItem(event: Event, item: any) {
+  // Empêcher la propagation du clic pour ne pas déclencher edit()
+event.stopPropagation();
+// Votre logique d'archivage ici
+console.log('Archiver:', item);
+    var data = JSON.stringify({
+
+      view : 0
+
+});
+console.log(data);
+
+
+const alert = await this.alertController.create({
+    header: 'Sélectionner',
+    message: 'Voulez-vous vraiment archiver ? ',
+    buttons: [
+      {
+        text: 'Annuler',
+        role: 'cancel',
+        cssClass: 'secondary',
+        handler: (blah) => {
+        }
+      }, {
+        text: 'Oui',
+        handler: () => {
+      this.redditService.update("projects",item.project_id,data)
+      .toPromise()
+      .then((response) =>
+      {
+
+        console.log(response);
+      setTimeout(() => {
+      this.getData();
+   }, 400);
+      })}}]
+    });
+  await alert.present();
+
+ }
+
 
 
 

@@ -1,53 +1,53 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="secondary">
+  <ion-toolbar mode="ios" color="secondary">
     <ion-title>🚀 Mes Projets</ion-title>
   </ion-toolbar>
 </ion-header>
 
 
 <ion-content [fullscreen]="true" >
+
+
+
+ <ion-grid>
+  <ion-row >
+
+  <ion-col size-xl="12" size-md="12" size-xs="12">
+  <ion-searchbar
+        type="text"
+        placeholder="Rechercher mon post..."
+        debounce="200"
+        [(ngModel)]="filter"
+        (ionInput)="handleChange($event)">
+  </ion-searchbar>
+
+  <ion-segment [(ngModel)]="viewFilter" (ionChange)="applyFilters()">
+  <ion-segment-button value="published">
+    <ion-label>Publié(s)</ion-label>
+  </ion-segment-button>
+
+  <ion-segment-button value="draft">
+    <ion-label>Archive(s)</ion-label>
+  </ion-segment-button>
+
+    <ion-segment-button value="all">
+    <ion-label>Tous</ion-label>
+  </ion-segment-button>
+</ion-segment>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+
+
   <ion-grid>
     <ion-row>
         <ion-col sizeLg="2" sizeMd="2" sizeSm="2" sizeXs="12">
       </ion-col>
       <ion-col sizeLg="8" sizeMd="8" sizeSm="8" sizeXs="12">
 
-
-
-
-
-
-<ion-card class="modern-card" (click)="addNewProject()">
-  <ion-card-header>
-    <div class="card-header-content" style="display: flex; align-items: center; justify-content: space-between;">
-
-      <!-- Badge à gauche -->
-      <div>
-        <ion-badge color="secondary">
-          <ion-icon slot="start" name="add-circle-outline"></ion-icon>
-          Nouveau projet
-        </ion-badge>
-      </div>
-
-      <!-- Bouton à droite -->
-      <ion-button fill="clear" color="primary" (click)="addNewProject()">
-        <ion-icon name="arrow-forward-circle-outline"></ion-icon>
-      </ion-button>
-
-    </div>
-  </ion-card-header>
-
-  <ion-card-content>
-    Je souhaite créer un nouveau projet
-  </ion-card-content>
-</ion-card>
-
-
     <ion-card *ngFor="let item of posts" class="modern-card" >
       <ion-card-header (click)="edit($event, item)" style="background-color: white;">
-
-
-
 
        <div class="feature-image" *ngIf="!item.imageError">
   <img [src]="urlImage + '/' + item.image"
@@ -55,22 +55,26 @@
        class="feature-img"/>
 </div>
 
-
-
 <ion-avatar class="icon-avatar" *ngIf="item.imageError">
   <ion-icon [name]="getProjectIcon(item.project_domain)"></ion-icon>
 </ion-avatar>
 
+   <!-- Bouton d'archivage en haut à droite -->
+    <ion-button
+
+      *ngIf="item.project_view=== 1"
+      fill="clear"
+      size="small"
+      (click)="archiveItem($event, item)"
+      style="position: absolute; top: 8px; right: 8px; z-index: 10; margin: 0;">
+      Archiver
+      <ion-icon slot="icon-only" name="archive-outline"></ion-icon>
+    </ion-button>
+
+</ion-card-header>
 
 
-
-
-      </ion-card-header>
-
-
-
-
-<ion-card-content>
+<ion-card-content (click)="edit($event, item)">
   <br>
 
      <ion-card-title class="project-title">{{ item.project_name }}</ion-card-title>
@@ -86,19 +90,37 @@
           </div>
 
 
+
+<ion-label>
+<ion-badge
+  *ngIf="item.project_view=== 1"
+  color="success">
+  Publié
+</ion-badge>
+
+<ion-badge
+  *ngIf="item.project_view === 0"
+  color="medium">
+  Archive
+</ion-badge>
+</ion-label>
+
+  <ion-label>
+      <ion-badge *ngIf="item.view === 1" color="success">
+        Publié
+      </ion-badge>
+
+      <ion-badge *ngIf="item.view === 0" color="medium">
+         Archive
+      </ion-badge>
+    </ion-label>
+
 </ion-card-content>
-
-
-
-    </ion-card>
-
+</ion-card>
 
 
 
 
-
-
-  <!-- Message si aucun projet -->
 
 
 <ion-card class="modern-card ion-margin-top ion-text-center" *ngIf="posts==0">

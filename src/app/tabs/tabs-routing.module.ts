@@ -23,6 +23,16 @@ const routes: Routes = [
         canActivate: [AuthGuard]
       },
       {
+       path: 'notifications',
+       loadChildren: () => import('../notifications/notifications.module').then( m => m.NotificationsPageModule),
+        canActivate: [AuthGuard]
+      },
+
+      {
+       path: 'new',
+      loadChildren: () => import('../tab1/tab1.module').then(m => m.Tab1PageModule),
+      },
+      {
         path: '',
         redirectTo: '/tabs/tab1',
         pathMatch: 'full'

@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar  mode="ios" color="secondary">
+    <ion-buttons slot="start">
+<ion-button fill="clear" (click)="dismiss()" aria-label="Fermer la fenêtre">
+<ion-icon slot="icon-only" name="close"></ion-icon>
+</ion-button>
+</ion-buttons>
+    <ion-title > Suggestion </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+
+
+<ion-content responsive-sm  class="ion-padding">
+
+         <form [formGroup]="onProjectForm" (ngSubmit)="submitForm()" novalidate>
+
+
+
+                <!-- Domaine -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Domaine </ion-label>
+                <ion-input formControlName="domain"></ion-input>
+              </ion-item>
+
+
+              <!-- Domaine -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Nom </ion-label>
+                <ion-input formControlName="title"></ion-input>
+              </ion-item>
+
+
+               <!-- Content -->
+              <ion-item lines="full" class="input-rounded">
+              <ion-label position="floating">Courte description du projet</ion-label>
+              <ion-textarea formControlName="content" autoGrow="true"></ion-textarea>
+              </ion-item>
+
+              <!-- Localisation -->
+            <ion-item lines="full" class="input-rounded">
+  <ion-label position="floating">Localisation</ion-label>
+  <ion-select formControlName="location" interface="popover" placeholder="Choisir la localisation">
+    <ion-select-option *ngFor="let loc of locations" [value]="loc">
+      {{ loc }}
+    </ion-select-option>
+  </ion-select>
+</ion-item>
+
+
+
+              <!-- Budget -->
+              <ion-item lines="full" class="input-rounded">
+                <ion-label position="floating">Budget (en €)</ion-label>
+                <ion-input type="number"  formControlName="budget"></ion-input>
+              </ion-item>
+
+
+
+              <!-- Cible -->
+            <ion-item lines="full" class="input-rounded">
+  <ion-label position="floating">Cible</ion-label>
+  <ion-select formControlName="cible" interface="popover" placeholder="Choisir la cible">
+    <ion-select-option *ngFor="let c of cibles" [value]="c">
+      {{ c }}
+    </ion-select-option>
+  </ion-select>
+</ion-item>
+
+
+
+
+              <!-- Bouton -->
+              <ion-button expand="block" type="submit" color="primary" shape="round" class="ion-margin-top"
+                [disabled]="!onProjectForm.valid">
+               Je sauvegarde mon projet
+              </ion-button>
+
+            </form>
+
+
+</ion-content>
+
+
+
+

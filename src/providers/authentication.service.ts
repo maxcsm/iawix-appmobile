@@ -43,7 +43,7 @@ async login() {
   logout() {
 
     this.authState.next(false);
-    this.router.navigate(['tabs']);
+   this.router.navigate(['/tabs']);
   localStorage.removeItem('token'); // ou supprime tout indicateur d'auth
   }
 

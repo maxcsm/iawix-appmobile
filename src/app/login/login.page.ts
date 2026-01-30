@@ -1,6 +1,6 @@
 import { AuthenticationService } from './../../providers/authentication.service';
 import { Component, OnInit } from '@angular/core';
-import { IonicModule, LoadingController, ToastController } from '@ionic/angular';
+import { IonicModule, LoadingController, ModalController, ToastController } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -8,7 +8,7 @@ import { firstValueFrom } from 'rxjs';
 import { LocalService } from 'src/providers/local.service';
 import { RedditService } from 'src/providers/reddit-service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -45,7 +45,9 @@ export class LoginPage  implements OnInit{
     public loadingController:LoadingController,
     public toastCtrl: ToastController,
     private localStore: LocalService,
-    private AuthService:AuthenticationService) {}
+    private AuthService:AuthenticationService,
+    private modalCtrl: ModalController,
+    private router: Router) {}
 
 
   ngOnInit() {
@@ -75,12 +77,16 @@ export class LoginPage  implements OnInit{
   this.password= this.onLoginForm.value.password;
   try {
   const response = await firstValueFrom(this.redditService.login(data));
-      console.log('Connecté avec succès:', response);
+      console.log('Connecté avec succès:', response.user);
       this.showToast('Connexion réussie ✅', 'success');
+      this.localStore.saveItem('lastname', response.user.lastname);
+      this.localStore.saveItem('firstname', response.user.firstname);
       this.localStore.saveItem('token', response.access_token);
-      this.localStore.saveItem('email',   this.email);
+      this.localStore.saveItem('email',this.email);
       this.localStore.saveItem('password', this.password);
       this.AuthService.login();
+
+      await this.modalCtrl.dismiss({ authenticated: true });
       // ici tu peux faire une redirection : this.router.navigate(['/home']);
    } catch (error) {
       const err = error as HttpErrorResponse;
@@ -114,6 +120,11 @@ if (this.onLoginForm.valid) {
     toast.present();
   }
 
+  async register() {
+
+  await this.modalCtrl.dismiss({ authenticated: false });
+  this.router.navigate(['/register']);
+  }
 
 
 }

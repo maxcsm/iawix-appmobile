@@ -254,8 +254,6 @@ this.router.navigateByUrl('/project/' + item.project_id);
 
 
 async selectName(item: any) {
-
-
     var data = JSON.stringify({
     });
 
@@ -274,7 +272,7 @@ console.log(data);
       }, {
         text: 'Oui',
         handler: () => {
-      this.redditService.update( "selectName",this.iditem,data)
+      this.redditService.update("selectName",this.iditem,data)
       .toPromise()
       .then((response) =>
       {

@@ -63,6 +63,26 @@ const routes: Routes = [
   {
     path: 'modal-newpostreseaux',
     loadChildren: () => import('./modal-newpostreseaux/modal-newpostreseaux.module').then( m => m.ModalNewpostreseauxPageModule)
+  },
+  {
+    path: 'choose-newproject',
+    loadChildren: () => import('./choose-newproject/choose-newproject.module').then( m => m.ChooseNewprojectPageModule)
+  },
+  {
+    path: 'notifications',
+    loadChildren: () => import('./notifications/notifications.module').then( m => m.NotificationsPageModule)
+  },
+  {
+    path: 'notification-detail',
+    loadChildren: () => import('./notification-detail/notification-detail.module').then( m => m.NotificationDetailPageModule)
+  },
+  {
+    path: 'modal-page',
+    loadChildren: () => import('./modal-page/modal-page.module').then( m => m.ModalPagePageModule)
+  },
+  {
+    path: 'project-edit-modal',
+    loadChildren: () => import('./project-edit-modal/project-edit-modal.module').then( m => m.ProjectEditModalPageModule)
   }
 ];
 @NgModule({

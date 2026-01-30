@@ -2,9 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { AuthenticationService } from 'src/providers/authentication.service';
 import { ThemeService } from '../services/theme';
+import { LocalService } from 'src/providers/local.service';
+import { ModalPagePage } from '../modal-page/modal-page.page';
 
 
 @Component({
@@ -21,17 +23,30 @@ import { ThemeService } from '../services/theme';
 })
 export class ProfilPage implements OnInit {
   isDarkMode: boolean=false;
+  user: any;
+  lastname: any;
+  firstname: any;
+  email:any;
+  modelData: any;
 
   constructor(
     private authService: AuthenticationService,
     private router: Router,
-    private themeService: ThemeService
+    private themeService: ThemeService,
+    private localStore: LocalService,
+    public modalController: ModalController
   ) { }
 
 
-  logout() {
+async ionViewWillEnter(){
+    this.lastname = this.localStore.getItem('lastname');
+    this.firstname = this.localStore.getItem('firstname');
+    this.email = this.localStore.getItem('email');
+    console.log('Utilisateur chargé:', this.user);
+}
+
+logout() {
     this.authService.logout();        // Déconnecte l'utilisateur
-    this.router.navigate(['/login']); // Redirige vers la page login
   }
  toggleDarkMode() {
     this.themeService.toggleDarkMode();
@@ -44,5 +59,26 @@ export class ProfilPage implements OnInit {
       }
     );
   }
+
+
+  async openModalPage(id: any) {
+    const modal = await this.modalController.create({
+      component: ModalPagePage,
+      componentProps: {
+        data: id   // ➜ Ceci envoie la donnée au modal
+      }
+    });
+
+    modal.onDidDismiss().then((modalData) => {
+      if (modalData?.data) {
+        this.modelData = modalData.data;
+        console.log('Modal Data : ', modalData.data);
+      }
+    });
+
+    return modal.present();
+  }
+
+
 
 }

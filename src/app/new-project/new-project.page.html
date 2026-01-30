@@ -24,7 +24,7 @@
   <h3>Choisissez un domaine</h3>
   <ion-row >
     <ion-col size="6" *ngFor="let domain of domains">
-      <ion-card class="domain-card" (click)="selectDomain(domain.title)" style="min-height: 200px;">
+      <ion-card class="domain-card" (click)="selectDomain(domain.title)" style="min-height: 150px;">
         <ion-card-header>
           <ion-card-title>{{ domain.title }}</ion-card-title>
         </ion-card-header>
@@ -34,6 +34,26 @@
       </ion-card>
     </ion-col>
   </ion-row>
+
+
+  <ion-row>
+
+    <!-- Carte pour ajouter un nouveau domaine -->
+    <ion-col size="6">
+      <ion-card class="domain-card add-domain-card" (click)="openAddDomainModal()" style="min-height: 200px;">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="add-circle-outline"></ion-icon>
+            Autre domaine
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          Ajouter un domaine personnalisé
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+
 </div>
 
 
@@ -126,6 +146,26 @@
     </ion-button>
   </div>
 </ion-card>
+
+  <!-- Carte pour ajouter une idée personnalisée -->
+  <ion-card class="custom-idea-card" (click)="openCustomIdeaModal()">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="bulb-outline"></ion-icon>
+        Créer mon idée personnalisée
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Vous avez votre propre idée de business ? Ajoutez-la ici !
+    </ion-card-content>
+    <div class="card-footer">
+      <ion-button class="select-btn" color="primary" fill="outline">
+        Créer
+        <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card>
+
 </div>
 
 
@@ -137,3 +177,104 @@
   </div>
 
 </ion-content>
+  <!-- Modal pour ajouter un domaine -->
+  <ion-modal [isOpen]="isAddDomainModalOpen" (didDismiss)="closeAddDomainModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Ajouter un domaine</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeAddDomainModal()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <ion-item>
+          <ion-label position="stacked">Titre du domaine *</ion-label>
+          <ion-input
+            [(ngModel)]="newDomain.title"
+            placeholder="Ex: Marketing digital"
+            maxlength="50">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Description</ion-label>
+          <ion-textarea
+            [(ngModel)]="newDomain.subtitle"
+            placeholder="Brève description du domaine"
+            rows="3"
+            maxlength="150">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          (click)="addCustomDomain()"
+          [disabled]="!newDomain.title"
+          class="ion-margin-top">
+          Ajouter le domaine
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+
+
+   <!-- Modal pour créer une idée personnalisée -->
+  <ion-modal [isOpen]="isCustomIdeaModalOpen" (didDismiss)="closeCustomIdeaModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>💡 Créer mon idée de business</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeCustomIdeaModal()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <ion-item>
+          <ion-label position="stacked">Titre de l'idée *</ion-label>
+          <ion-input
+            [(ngModel)]="customIdea.title"
+            placeholder="Ex: Application de livraison de repas bio"
+            maxlength="100">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Description de l'idée *</ion-label>
+          <ion-textarea
+            [(ngModel)]="customIdea.summary"
+            placeholder="Décrivez votre idée de business en quelques phrases..."
+            rows="6"
+            maxlength="500">
+          </ion-textarea>
+        </ion-item>
+
+        <div class="modal-buttons">
+          <ion-button
+            expand="block"
+            (click)="closeCustomIdeaModal()"
+            fill="clear"
+            color="medium">
+            Annuler
+          </ion-button>
+          <ion-button
+            expand="block"
+            (click)="addCustomIdea()"
+            [disabled]="!customIdea.title || !customIdea.summary"
+            color="primary">
+            <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+            Créer et sélectionner
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>

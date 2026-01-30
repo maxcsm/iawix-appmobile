@@ -48,6 +48,15 @@ export class NewProjectPage {
   ideas: any;
   selectedIdea: any;
 
+
+    // Variables pour le modal
+  isCustomIdeaModalOpen: boolean = false;
+  customIdea = {
+    title: '',
+    summary: ''
+  };
+
+
   constructor(
     public redditService:RedditService,
     public loadingController:LoadingController,
@@ -56,6 +65,46 @@ export class NewProjectPage {
     private route: ActivatedRoute,
     private router: Router
   ) {}
+
+
+
+
+  // Variables pour le modal
+  isAddDomainModalOpen: boolean = false;
+  newDomain = {
+    title: '',
+    subtitle: ''
+  };
+
+
+  openAddDomainModal() {
+    this.isAddDomainModalOpen = true;
+  }
+
+  closeAddDomainModal() {
+    this.isAddDomainModalOpen = false;
+    // Réinitialiser le formulaire
+    this.newDomain = {
+      title: '',
+      subtitle: ''
+    };
+  }
+
+  addCustomDomain() {
+    if (this.newDomain.title.trim()) {
+      // Ajouter le nouveau domaine à la liste
+      this.domains.push({
+        title: this.newDomain.title.trim(),
+        subtitle: this.newDomain.subtitle.trim() || 'Domaine personnalisé'
+      });
+
+      // Optionnel: sélectionner automatiquement le nouveau domaine
+    // this.selectDomain(this.newDomain.title.trim());
+
+      // Fermer le modal
+      this.closeAddDomainModal();
+    }
+  }
 
 
 
@@ -256,6 +305,29 @@ async createProject(){
   })
 }
 
+ openCustomIdeaModal() {
+    this.isCustomIdeaModalOpen = true;
+  }
 
+  closeCustomIdeaModal() {
+    this.isCustomIdeaModalOpen = false;
+    this.customIdea = {
+      title: '',
+      summary: ''
+    };
+  }
+
+  addCustomIdea() {
+    if (this.customIdea.title.trim() && this.customIdea.summary.trim()) {
+      const newIdea = {
+        title: this.customIdea.title.trim(),
+        summary: this.customIdea.summary.trim()
+      };
+
+      this.ideas.unshift(newIdea);
+      this.selectIdea(newIdea);
+      this.closeCustomIdeaModal();
+    }
+  }
 
 }

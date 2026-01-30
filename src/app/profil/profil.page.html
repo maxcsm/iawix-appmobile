@@ -1,11 +1,17 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="secondary">
+  <ion-toolbar mode="ios" color="secondary">
     <ion-title>Profil</ion-title>
   </ion-toolbar>
 </ion-header>
 
 
 <ion-content class="ion-padding" text-center>
+
+
+  <ion-grid >
+  <ion-row class="ion-justify-content-center">
+  <ion-col sizeLg="8" sizeMd="10" sizeSm="12">
+
 
   <!-- Avatar -->
   <ion-avatar style="margin: auto; width: 120px; height: 120px;">
@@ -14,13 +20,44 @@
 
   <h2> Profil </h2>
 
+  <ion-list class="ion-padding login-card">
+    <!-- Ou version simple avec ion-toggle -->
+
+
+    <ion-item>
+      <ion-label>
+        <p>Prénom</p>
+        <h2>{{firstname}}</h2>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Nom</p>
+        <h2>{{lastname}}</h2>
+      </ion-label>
+    </ion-item>
+
+
+    <ion-item>
+      <ion-label>
+        <p>Email</p>
+        <h2>{{email}}</h2>
+      </ion-label>
+    </ion-item>
+
+
+  </ion-list>
+
+
+  <h2> Réglages  </h2>
   <!-- Section Apparence -->
-  <ion-list>
+  <ion-list class="ion-padding login-card">
     <ion-list-header>
       <ion-label>Apparence</ion-label>
     </ion-list-header>
 
-    <!-- Ou version simple avec ion-toggle -->
+
     <ion-item>
       <ion-icon [name]="isDarkMode ? 'moon' : 'sunny'" slot="start"></ion-icon>
       <ion-label>
@@ -34,9 +71,45 @@
   </ion-list>
 
 
+ <h2> Infos </h2>
 
-  <ion-button expand="block" color="danger" (click)="logout()">
+    <!-- Section Apparence -->
+  <ion-list class="ion-padding login-card">
+
+
+ <ion-item (click)="openModalPage(396)">
+      <ion-label>
+        <h2>A propos </h2>
+      </ion-label>
+    </ion-item>
+
+
+
+    <ion-item (click)="openModalPage(394)">
+      <ion-label>
+        <h2>Mentions légales</h2>
+      </ion-label>
+    </ion-item>
+
+       <ion-item (click)="openModalPage(395)">
+      <ion-label>
+        <h2>C.G.U</h2>
+      </ion-label>
+    </ion-item>
+
+
+  </ion-list>
+
+
+
+
+
+  <ion-button expand="block" color="secondary" fill="outline"  (click)="logout()">
     Déconnexion
   </ion-button>
+
+  </ion-col>
+  </ion-row>
+  </ion-grid>
 
 </ion-content>

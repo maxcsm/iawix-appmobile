@@ -1,75 +1,132 @@
-<ion-header >
-  <ion-toolbar >
-    <ion-title>iawix</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" [scrollEvents]="true">
 
-<ion-content [fullscreen]="true" >
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-decoration"></div>
+    <div class="hero-content" style="text-align: center;">
+      <h1 class="hero-title">
+        Révolutionnez<br>
+        Votre Expérience
+      </h1>
+      <p class="hero-subtitle">
+        Des fonctionnalités pensées pour vous propulser vers l'avant
+      </p>
+      <ion-button
+        expand="block"
+        (click)="onStartNow()">
+        Commencer Maintenant
+      </ion-button>
+    </div>
+  </div>
 
-  <ion-grid >
-    <ion-row class="ion-justify-content-center">
-      <ion-col sizeLg="8" sizeMd="10" sizeSm="12">
+  <!-- Animated Banner -->
+  <div class="features-section-banner">
+    <div class="idea-wrapper">
+      <div class="idea" >
+        {{ currentIdea }}
+      </div>
+    </div>
+  </div>
 
-        <!-- Section de bienvenue -->
-        <div class="welcome-section ion-text-center">
-          <h1>👋 Bienvenue sur <span class="brand">iawix</span></h1>
-          <p>Créez et explorez vos projets avec l’aide de l’intelligence artificielle</p>
+  <!-- Features Grid Section -->
+  <div class="features-section">
+    <div class="section-header">
+      <h2>Fonctionnalités Principales</h2>
+      <p class="section-subtitle">Tout ce dont vous avez besoin pour exceller</p>
+    </div>
+
+    <div class="features-grid">
+      <div
+        class="feature-card-large"
+        *ngFor="let feature of featuresGrid">
+
+        <div class="feature-icon" [style.background]="getIconColor(feature.iconColor)">
+          <ion-icon [name]="feature.icon" size="large"></ion-icon>
         </div>
-
-        <!-- Boutons d’action -->
-        <ion-row>
-          <ion-col size="12" size-md="6">
-            <ion-button expand="block"  shape="round" (click)="newproject()" class="cta-button">
-              🤖 Créer un projet avec l’assistant IA
-            </ion-button>
-          </ion-col>
-
-          <ion-col size="12" size-md="6">
-            <ion-button expand="block" color="light" shape="round" (click)="newprojectform()" class="cta-button-outline">
-              ✍️ Créer un projet manuellement
-            </ion-button>
-          </ion-col>
-        </ion-row>
-
-
-<div class="features-section" *ngIf="showmyprojets" >
-  <h2 class="ion-text-left ion-margin-bottom"> Mes projets en cours</h2>
-  <div class="scroll-container">
-    <div *ngFor="let feature of  posts" class="feature-card-horizontal" >
-      <div class="feature-text-below" (click)="edit($event, feature )">
-        <h3>{{ feature.project_domain}}</h3>
-        <p>{{ feature.project_title }}</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="features-section-banner">
-  <div *ngFor="let idea of allIdeas; let i = index"
-       [class.visible]="i === currentIdeaIndex"
-       class="idea">
-    {{ idea }}
-  </div>
-</div>
-
-<div class="features-section" style="padding-bottom: 50px;">
-  <h2 class="ion-text-left ion-margin-bottom"> Fonctionnalités principales</h2>
-  <div class="scroll-container">
-    <div *ngFor="let feature of features" class="feature-card-horizontal">
-      <div class="feature-image" [style.backgroundImage]="'url(' + feature.image + ')'"></div>
-      <div class="feature-text-below">
         <h3>{{ feature.title }}</h3>
-        <p>{{ feature.text }}</p>
+        <p>{{ feature.description }}</p>
+
       </div>
     </div>
   </div>
-</div>
+
+  <!-- Horizontal Scroll Section -->
+  <div class="features-section">
+    <div class="section-header">
+      <h2>Explorez Plus de Possibilités</h2>
+      <p class="section-subtitle">Faites défiler pour découvrir</p>
+    </div>
+
+    <div class="scroll-container">
+      <div
+        class="feature-card-horizontal"
+        *ngFor="let feature of horizontalFeatures">
+        <div
+          class="feature-image"
+          [style.background-image]="'url(' + feature.image + ')'">
+        </div>
+        <div class="feature-text-below">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Section -->
+  <div class="process-section">
+    <div class="section-header">
+      <h2>Comment Ça Marche</h2>
+      <p class="section-subtitle">Trois étapes simples vers le succès</p>
+    </div>
+
+    <div class="process-steps">
+      <div
+        class="process-step"
+        *ngFor="let step of processSteps">
+        <div class="step-number">{{ step.number }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="testimonials-section">
+    <div class="section-header">
+      <h2>Ce Que Disent Nos Utilisateurs</h2>
+      <p class="section-subtitle">Des milliers d'utilisateurs satisfaits</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div
+        class="testimonial-card"
+        *ngFor="let testimonial of testimonials">
+
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">{{ testimonial.text }}</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" [style.background]="testimonial.gradient"></div>
+          <div class="author-info">
+            <strong>{{ testimonial.author }}</strong>
+            <span>{{ testimonial.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="stats-section">
+    <div class="stat-item" *ngFor="let stat of stats">
+      <h3 class="stat-number">{{ stat.value | number }}</h3>
+      <p class="stat-label">{{ stat.label }}</p>
+    </div>
+  </div>
 
 
-</ion-col>
-</ion-row>
-</ion-grid>
+
+  <!-- Spacing at bottom -->
+  <div style="height: 40px;"></div>
+
 </ion-content>
-
-
-

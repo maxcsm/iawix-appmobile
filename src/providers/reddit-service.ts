@@ -120,6 +120,12 @@ export class RedditService {
       .pipe(retry(2), catchError(this.handleError))
   }
 
+  getDataByIdpage(iduser:string | number,page: string | number, table: string, per_page:  string | number, order_id: string, order_by: string, category: string | number, status: string | number, filter: string): Observable<any> {
+    return this.http
+      .get<any>(`${environment.apiUrl}/`+ table +'/'+iduser +'?page=' + page + '&per_page=' + per_page + '&order_id=' + order_id + '&order_by=' + order_by + '&category=' + category+'&status=' + status+  '&filter=' + filter)
+      .pipe(retry(2), catchError(this.handleError))
+  }
+
 
   getDataBypageCalendar(page: string, table: string, per_page: string | number,startdate: string,enddate: string,priority: string | boolean, filter: string): Observable<any> {
     return this.http
@@ -138,7 +144,7 @@ export class RedditService {
 
   getByid(table: string,id: number): Observable<any> {
     return this.http
-      .get<any>(this.URLbase+table+'/'+id,this.httpOptions)
+      .get<any>(`${environment.apiUrl}/`+table+'/'+id,this.httpOptions)
       .pipe(retry(2),catchError(this.handleError))
   }
 

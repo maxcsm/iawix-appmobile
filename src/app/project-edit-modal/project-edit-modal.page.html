@@ -1,0 +1,155 @@
+<ion-header>
+  <ion-toolbar color="secondary" mode="ios">
+    <ion-buttons slot="start">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Modifier le projet</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="save()" [strong]="true">
+        <ion-icon name="checkmark" slot="start"></ion-icon>
+        Enregistrer
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col sizeLg="12" sizeMd="12" sizeSm="12" sizeXs="12">
+
+        <!-- Image du projet -->
+        <ion-card class="image-card">
+          <ion-card-header>
+            <ion-card-title>Image du projet</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="image-container">
+
+            <ng-container *ngIf=" imagePreview">
+            <img class="feature-image" [src]="urlimage + '/' + imagePreview" alt="Logo"  style="height: 200px;"/>
+            </ng-container>
+
+
+              <div *ngIf="!imagePreview" class="no-image-placeholder">
+                <ion-icon name="image-outline"></ion-icon>
+                <p>Aucune image</p>
+              </div>
+            </div>
+
+            <div class="image-buttons">
+              <ion-button expand="block" fill="outline" (click)="selectImage()">
+                <ion-icon slot="start" name="images-outline"></ion-icon>
+                Choisir une image
+              </ion-button>
+              <ion-button expand="block" fill="outline" (click)="takePhoto()" style="display: none;">
+                <ion-icon slot="start" name="camera-outline"></ion-icon>
+                Prendre une photo
+              </ion-button>
+              <ion-button
+                *ngIf="imagePreview"
+                expand="block"
+                fill="clear"
+                color="danger"
+                (click)="removeImage()">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>
+                Supprimer l'image
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Informations générales -->
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Informations générales</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item>
+              <ion-label position="stacked">Nom du projet *</ion-label>
+              <ion-input
+                [(ngModel)]="editedProject.name"
+                placeholder="Ex: Mon entreprise innovante"
+                required>
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Sous-titre</ion-label>
+              <ion-input
+                [(ngModel)]="editedProject.subtitle"
+                placeholder="Ex: Startup technologique">
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Contexte *</ion-label>
+              <ion-textarea
+                [(ngModel)]="editedProject.title"
+                placeholder="Décrivez le contexte de votre projet..."
+                auto-grow="true"
+                rows="3">
+              </ion-textarea>
+            </ion-item>
+
+
+                <ion-item>
+              <ion-label position="stacked">Contexte *</ion-label>
+              <ion-textarea
+                [(ngModel)]="editedProject.content"
+                placeholder="Décrivez le contexte de votre projet..."
+                auto-grow="true"
+                rows="3">
+              </ion-textarea>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Détails du projet -->
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Détails du projet</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item>
+              <ion-label position="stacked">Secteur d'activité</ion-label>
+              <ion-input
+                [(ngModel)]="editedProject.domain"
+                placeholder="Ex: Technologie, Santé, E-commerce...">
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Budget (€)</ion-label>
+              <ion-input
+                [(ngModel)]="editedProject.budget"
+                type="number"
+                placeholder="Ex: 50000">
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Cible</ion-label>
+              <ion-input
+                [(ngModel)]="editedProject.cible"
+                placeholder="Ex: Particuliers, Entreprises...">
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Localisation</ion-label>
+              <ion-input
+                [(ngModel)]="editedProject.location"
+                placeholder="Ex: Paris, France">
+              </ion-input>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+</ion-content>
